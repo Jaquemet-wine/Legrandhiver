@@ -50,7 +50,8 @@ C.forEach((c,i)=>{const mo=c.date.slice(5,7);
  el.querySelector('.cap span').textContent=c.legende;
  el.querySelector('button').onclick=async e=>{try{await navigator.clipboard.writeText(c.legende);e.target.textContent='Copié ✓';e.target.className='ok';setTimeout(()=>{e.target.textContent='Copier';e.target.className=''},1800)}catch(_){const r=document.createRange();r.selectNodeContents(el.querySelector('.cap span'));const s=getSelection();s.removeAllRanges();s.addRange(r)}};
  m.appendChild(el);});
-claude.use("downloads").then(dl=>{if(!dl)return;document.body.classList.add('dlon');
+if(typeof claude==='undefined'){document.body.classList.add('dlon');document.addEventListener('click',e=>{const b=e.target.closest('button.dl');if(!b)return;const a=document.createElement('a');a.href=b.dataset.f;a.download=b.dataset.f;document.body.appendChild(a);a.click();a.remove();});}
+else claude.use("downloads").then(dl=>{if(!dl)return;document.body.classList.add('dlon');
  document.addEventListener('click',async e=>{const b=e.target.closest('button.dl');if(!b)return;const f=b.dataset.f,t=b.textContent;
   b.textContent='Préparation…';try{const blob=await (await fetch(f)).blob();await dl.save({filename:f,data:blob});b.textContent='Enregistré ✓'}
   catch(err){b.textContent=(err&&err.code==='declined')?t:'Impossible ici'}setTimeout(()=>b.textContent=t,2500)});}).catch(()=>{});
