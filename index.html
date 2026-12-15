@@ -38,30 +38,41 @@ h2{font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:30px 4px 8
 </style></head><body>
 <header><img src="logo_blanc.png" alt="Le Grand Hiver"><h1>Publications 2027 · version 2</h1>
 <p>Corrigée selon le responsable com : police Glacial Indifference, sans jaune, horaires confirmés par l’équipe (ven. 20h30 · sam. 16h30 & 20h30 · dim. 16h30), lien billetterie dans chaque légende. Calendrier du collègue respecté ; ce qui tombe les jours de représentation est marqué « en plus ».</p></header>
-<nav id="nav"><button data-f="posts" class="on">Calendrier</button><button data-f="stories">Stories</button><button data-f="complet">Posts COMPLET</button>
+<nav id="nav"><button data-f="posts" class="on">Calendrier</button><button data-f="carrousels">Carrousels photos</button><button data-f="stories">Stories</button><button data-f="complet">Posts COMPLET</button>
 <a href="propositions.html">Propositions</a><a href="ancien.html">Ancienne version</a></nav>
+<div id="fmtbar" style="display:flex;justify-content:center;gap:0;margin:12px auto 0;max-width:780px;padding:0 12px"><div style="display:flex;border:1px solid #2c3a60;border-radius:22px;overflow:hidden">
+<button class="fmt on" data-m="ig" style="font:700 13px G,sans-serif;padding:9px 18px;border:0;cursor:pointer">Instagram · 4:5</button><button class="fmt" data-m="fb" style="font:700 13px G,sans-serif;padding:9px 18px;border:0;cursor:pointer">Facebook · carré</button></div></div>
+<style>.fmt{background:none;color:#eef0f6}.fmt.on{background:#fff;color:#060b1a}</style>
 <main>
 <div id="posts"><div class="stat" id="stat"></div><div id="plist"></div></div>
+<div id="carrousels" class="hide"><p class="intro">Carrousels de 5 photos qui vont ensemble, à placer quand tu veux (ou à la place d'un carrousel du calendrier).</p><div id="carlist"></div></div>
 <div id="stories" class="hide"><p class="intro">Stories 1080 × 1920. Le cadre arrondi est la zone à modifier (date, horaire) ou l'emplacement du sticker « lien » vers legrandhiver.fr/#dates.</p><div id="slist"></div></div>
 <div id="complet" class="hide"><p class="intro">Un post « COMPLET ! » prêt pour chacune des 8 représentations.</p><div class="grid" id="clist"></div></div>
 </main>
 <script>
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const fd=d=>new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
-fetch('v2/data.json').then(r=>r.json()).then(D=>{
+let MODE='ig', DATA=null;
+const fn=f=>(MODE=='fb'&&f.endsWith('.jpg')&&!f.startsWith('st_')&&!f.includes('_couverture'))?f.replace('.jpg','_fb.jpg'):f;
+function cardHTML(p,i,arr){
+    const vid=p.files[0].endsWith('.mp4'), k=vid?'R':(p.fmt=='Visuel'?'V':'C');
+    let h=`<div class="card ${p.plus?'plus':''}"><div class="hd"><div><div class="d">${p.date?fd(p.date)+' · 18h'+(p.plus?' · en plus':''):'Carrousel photos · sans date'}</div><div class="t">${esc(p.titre)}</div></div><span class="pill ${k}">${esc(p.fmt||'Carrousel photos')}</span></div>`;
+    if(p.note) h+=`<div class="note">${esc(p.note)}</div>`;
+    h+=`<div class="strip ${vid?'v':''}">`+p.files.map(f=>vid?`<figure><video src="v2/${f}" poster="v2/${f.replace('.mp4','_couverture.jpg')}" controls playsinline preload="none"></video><a href="v2/${f}" download>Télécharger</a></figure>`:`<figure><img loading="lazy" src="v2/${fn(f)}"><a href="v2/${fn(f)}" download>Télécharger</a></figure>`).join('')+`</div>`;
+    h+=`<div class="cap"><pre>${esc(p.leg)}</pre><div class="bar"><span>Légende à coller</span><button data-c="${arr}:${i}">Copier</button></div></div></div>`;return h}
+function draw(){const D=DATA;
+  document.getElementById('plist').innerHTML=D.posts.map((p,i)=>cardHTML(p,i,'posts')).join('');
+  document.getElementById('carlist').innerHTML=(D.carrousels||[]).map((p,i)=>cardHTML(p,i,'carrousels')).join('');
+  document.getElementById('clist').innerHTML=D.complet.map(c=>`<figure><a href="v2/${fn(c.file)}" download><img loading="lazy" src="v2/${fn(c.file)}"></a><figcaption>${esc(c.lab)}</figcaption></figure>`).join('');}
+document.getElementById('fmtbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;MODE=b.dataset.m;document.querySelectorAll('.fmt').forEach(x=>x.classList.toggle('on',x==b));draw()});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const [a,i]=b.dataset.c.split(':');navigator.clipboard.writeText(DATA[a][i].leg).then(()=>{b.textContent='Copié ✓';setTimeout(()=>b.textContent='Copier',1500)})});
+fetch('v2/data.json').then(r=>r.json()).then(D=>{DATA=D;
   const P=D.posts, nV=P.filter(p=>p.fmt=='Visuel').length, nR=P.filter(p=>/Reel/.test(p.fmt)).length, nC=P.filter(p=>/Carrousel/.test(p.fmt)).length;
   document.getElementById('stat').innerHTML=`<div><b>${P.length}</b><span>PUBLICATIONS</span></div><div><b>${Math.round(100*nV/P.length)} %</b><span>VISUELS (${nV})</span></div><div><b>${nR}</b><span>REELS</span></div><div><b>${nC}</b><span>CARROUSELS PHOTOS</span></div>`;
-  document.getElementById('plist').innerHTML=P.map((p,i)=>{
-    const vid=p.files[0].endsWith('.mp4'), k=vid?'R':(p.fmt=='Visuel'?'V':'C');
-    let h=`<div class="card ${p.plus?'plus':''}"><div class="hd"><div><div class="d">${fd(p.date)} · 18h${p.plus?' · en plus':''}</div><div class="t">${esc(p.titre)}</div></div><span class="pill ${k}">${esc(p.fmt)}</span></div>`;
-    if(p.note) h+=`<div class="note">${esc(p.note)}</div>`;
-    h+=`<div class="strip ${vid?'v':''}">`+p.files.map(f=>vid?`<figure><video src="v2/${f}" poster="v2/${f.replace('.mp4','_couverture.jpg')}" controls playsinline preload="none"></video><a href="v2/${f}" download>Télécharger</a></figure>`:`<figure><img loading="lazy" src="v2/${f}"><a href="v2/${f}" download>Télécharger</a></figure>`).join('')+`</div>`;
-    h+=`<div class="cap"><pre>${esc(p.leg)}</pre><div class="bar"><span>Légende à coller</span><button data-i="${i}">Copier</button></div></div></div>`;return h}).join('');
+  draw();
   const g={};D.stories.forEach(s=>(g[s.cat]=g[s.cat]||[]).push(s));
   document.getElementById('slist').innerHTML=Object.entries(g).map(([c,a])=>`<h2>${esc(c)} · ${a.length}</h2><div class="grid">`+a.map(s=>`<figure><a href="v2/${s.file}" download><img loading="lazy" src="v2/${s.file}"></a></figure>`).join('')+`</div>`).join('');
-  document.getElementById('clist').innerHTML=D.complet.map(c=>`<figure><a href="v2/${c.file}" download><img loading="lazy" src="v2/${c.file}"></a><figcaption>${esc(c.lab)}</figcaption></figure>`).join('');
-  document.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;navigator.clipboard.writeText(P[b.dataset.i].leg).then(()=>{b.textContent='Copié ✓';setTimeout(()=>b.textContent='Copier',1500)})});
 });
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b));
-  ['posts','stories','complet'].forEach(id=>document.getElementById(id).classList.toggle('hide',id!=b.dataset.f));scrollTo(0,0)});
+  ['posts','carrousels','stories','complet'].forEach(id=>document.getElementById(id).classList.toggle('hide',id!=b.dataset.f));scrollTo(0,0)});
 </script></body></html>
