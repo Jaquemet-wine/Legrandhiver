@@ -43,7 +43,7 @@ figure .canva{margin:6px 0 0}
 <header><img src="logo_blanc.png" alt="Le Grand Hiver"><h1>Publications 2027 · version 2</h1>
 <p>Corrigée selon le responsable com : police Glacial Indifference, sans jaune, horaires confirmés par l’équipe (ven. 20h30 · sam. 16h30 & 20h30 · dim. 16h30), lien billetterie dans chaque légende. Calendrier du collègue respecté ; ce qui tombe les jours de représentation est marqué « en plus ».</p></header>
 <nav id="nav"><button data-f="posts" class="on">Calendrier</button><button data-f="carrousels">Carrousels photos</button><button data-f="stories">Stories</button><button data-f="complet">Posts COMPLET</button>
-<a href="propositions.html">Propositions</a><a href="ancien.html">Ancienne version</a></nav>
+<a href="propositions.html">Propositions</a><a href="https://www.canva.com/folder/FAHdzZBnDvQ" target="_blank" rel="noopener">Dossier Canva</a><a href="ancien.html">Ancienne version</a></nav>
 <div id="fmtbar" style="display:flex;justify-content:center;gap:0;margin:12px auto 0;max-width:780px;padding:0 12px"><div style="display:flex;border:1px solid #2c3a60;border-radius:22px;overflow:hidden">
 <button class="fmt on" data-m="ig" style="font:700 13px G,sans-serif;padding:9px 18px;border:0;cursor:pointer">Instagram · 4:5</button><button class="fmt" data-m="fb" style="font:700 13px G,sans-serif;padding:9px 18px;border:0;cursor:pointer">Facebook · carré</button></div></div>
 <style>.fmt{background:none;color:#eef0f6}.fmt.on{background:#fff;color:#060b1a}</style>
@@ -59,9 +59,9 @@ const fd=d=>new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:
 let MODE='ig', DATA=null;
 const fn=f=>(MODE=='fb'&&f.endsWith('.jpg')&&!f.startsWith('st_')&&!f.includes('_couverture'))?f.replace('.jpg','_fb.jpg'):f;
 let CV=null;
-function cv(key){if(!CV)return '';const e=CV.map[key];if(!e)return '';const d=CV.designs[e.g];const fb=MODE=='fb';
-  const pg=e.p[0]==e.p[1]?'page '+e.p[0]:'pages '+e.p[0]+' à '+e.p[1];
-  return `<div class="canva"><a class="cvb" href="${fb?d.fb:d.ig}" target="_blank" rel="noopener">Modifier dans Canva · ${fb?'Facebook carré':'Instagram 4:5'}</a><span>${pg} du design · <a href="${fb?d.ig:d.fb}" target="_blank" rel="noopener">version ${fb?'Instagram':'Facebook'}</a></span></div>`}
+function cv(key){if(!CV)return '';const e=CV.map[key];if(!e)return '';const fb=MODE=='fb';
+  const pg=e.n>1?e.n+' pages, dans l’ordre':'1 page';
+  return `<div class="canva"><a class="cvb" href="${fb?e.fb:e.ig}" target="_blank" rel="noopener">Modifier dans Canva · ${fb?'Facebook carré':'Instagram 4:5'}</a><span>Design à part (${pg}) · photo indiquée dans les notes · <a href="${fb?e.ig:e.fb}" target="_blank" rel="noopener">version ${fb?'Instagram':'Facebook'}</a></span></div>`}
 function cardHTML(p,i,arr){
     const vid=p.files[0].endsWith('.mp4'), k=vid?'R':(p.fmt=='Visuel'?'V':'C');
     let h=`<div class="card ${p.plus?'plus':''}"><div class="hd"><div><div class="d">${p.date?fd(p.date)+' · 18h'+(p.plus?' · en plus':''):'Carrousel photos · sans date'}</div><div class="t">${esc(p.titre)}</div></div><span class="pill ${k}">${esc(p.fmt||'Carrousel photos')}</span></div>`;

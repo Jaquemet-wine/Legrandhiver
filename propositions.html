@@ -2,14 +2,16 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Le Grand Hiver 2027 · Propositions d'exemple</title>
 <style>
-:root{--navy:#040f2a;--navy2:#0d1a3e;--red:#a82626;--gold:#fac428;--ink:#eef0f6;--mute:#a9b0c6}
-*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-header{padding:26px 18px 14px;text-align:center;background:linear-gradient(180deg,#040f2a 0%,#0d1a3e 60%,#5c0c0c 100%)}
+@font-face{font-family:G;src:url(v2/gi400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:G;src:url(v2/gi700.woff2) format("woff2");font-weight:700}
+:root{--navy:#060b1a;--navy2:#0d1a3e;--red:#a82626;--gold:#ffffff;--ink:#eef0f6;--mute:#a9b0c6}
+*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--ink);font:15px/1.5 G,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{padding:26px 18px 14px;text-align:center;background:#060b1a}
 header img{width:200px}h1{font-size:15px;letter-spacing:.25em;text-transform:uppercase;margin:12px 0 4px;font-weight:700}
 header p{margin:4px auto 0;color:var(--mute);font-size:13px;max-width:620px}
 nav{position:sticky;top:0;z-index:5;background:rgba(4,15,42,.96);backdrop-filter:blur(6px);display:flex;gap:6px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid #1d2a52}
 nav a,nav button{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:12px;line-height:1.2;font-family:inherit;letter-spacing:.05em;padding:7px 11px;border:1px solid #2a3a6a;border-radius:20px;white-space:nowrap;background:none;cursor:pointer}
-nav .on{background:var(--gold);color:#1a1200;border-color:var(--gold)}nav a.home{background:var(--red);border-color:var(--red);color:#fff}
+nav .on{background:#fff;color:#060b1a;border-color:#fff}nav a.home{background:var(--red);border-color:var(--red);color:#fff}
 main{max-width:780px;margin:0 auto;padding:10px 12px 70px}
 h2{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:30px 4px 8px}
 .intro{color:var(--mute);font-size:13.5px;margin:0 4px 10px}
@@ -17,11 +19,11 @@ table{width:100%;border-collapse:collapse;font-size:13px;background:var(--navy2)
 td{padding:7px 9px;border-bottom:1px solid #1d2a52;vertical-align:top}td.d{white-space:nowrap;color:var(--mute);width:84px}
 td.l{font-weight:700;font-size:11.5px;letter-spacing:.05em;width:120px}tr.plus td.l{color:var(--gold)}td a{color:var(--ink)}
 .card{background:var(--navy2);border:1px solid #1d2a52;border-radius:14px;margin:16px 0;overflow:hidden}
-.card.plus{border-color:#6a5410}
+.card.plus{border-style:dashed;border-color:#3a4a75}
 .hd{padding:14px 16px 6px}.hd .k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .hd .t{font-size:17px;font-weight:700;margin-top:2px}.hd .f{font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
 .desc{margin:0 16px 8px;color:#cdd3e6;font-size:13.5px}
-.note{margin:0 16px 10px;padding:8px 12px;border-left:3px solid var(--gold);background:rgba(250,196,40,.08);font-size:12.5px;color:#f3e6bf;border-radius:0 8px 8px 0}
+.note{margin:0 16px 10px;padding:8px 12px;border-left:3px solid var(--gold);background:rgba(255,255,255,.06);font-size:12.5px;color:#eef0f6;border-radius:0 8px 8px 0}
 .vlab{margin:6px 16px 4px;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--mute);text-transform:uppercase;display:flex;justify-content:space-between}
 .vlab span{font-weight:500;letter-spacing:0;text-transform:none}
 .strip{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scroll-snap-type:x mandatory}
@@ -33,11 +35,11 @@ td.l{font-weight:700;font-size:11.5px;letter-spacing:.05em;width:120px}tr.plus t
 .cap{margin:4px 16px 16px;background:#08132f;border:1px solid #1d2a52;border-radius:10px}
 .cap pre{white-space:pre-wrap;margin:0;padding:12px;font-size:13px;line-height:1.45;font-family:inherit;color:#dfe3ee;max-height:150px;overflow:auto}
 .cap .bar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-top:1px solid #1d2a52;font-size:11px;color:var(--mute)}
-.cap button{background:var(--gold);color:#1a1200;border:0;border-radius:16px;font-weight:800;font-size:12px;font-family:inherit;padding:6px 12px;cursor:pointer}
+.cap button{background:#fff;color:#060b1a;border:0;border-radius:16px;font-weight:800;font-size:12px;font-family:inherit;padding:6px 12px;cursor:pointer}
 .hide{display:none}
 </style></head><body>
 <header><img src="logo_blanc.png" alt="Le Grand Hiver"><h1>Propositions d'exemple · 2027</h1>
-<p>Tous les sujets de scripts, avec 4 à 5 visuels chacun, faits uniquement avec les photos du dossier « Best of ». Le calendrier de publication de ton collègue est respecté ; ce qui n'y figure pas est marqué <b style="color:var(--gold)">En plus</b>.</p></header>
+<p>Tous les sujets de scripts, avec 4 à 5 visuels chacun, faits uniquement avec les photos du dossier « Best of ». Refaits selon les consignes du responsable com : police Glacial Indifference, blanc sans jaune, horaires confirmés (ven. 20h30 · sam. 16h30 &amp; 20h30 · dim. 16h30), lien billetterie dans chaque légende. Le calendrier de publication de ton collègue est respecté ; ce qui n'y figure pas est marqué <b>En plus</b>.</p></header>
 <nav id="nav"><a class="home" href="index.html">Version 2 (nouveau style)</a><a class="home" href="programme.html" style="background:#1d2a52;border-color:#2a3a6a">Programme</a>
 <button data-f="cal" class="on">Calendrier</button><button data-f="all">Tous les sujets</button><button data-f="plus">En plus</button><button data-f="reel">Reels</button></nav>
 <main>
