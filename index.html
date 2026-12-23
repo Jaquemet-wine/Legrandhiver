@@ -42,7 +42,7 @@ figure .canva{margin:6px 0 0}
 </style></head><body>
 <header><img src="logo_blanc.png" alt="Le Grand Hiver"><h1>Publications 2027 · version 2</h1>
 <p>Corrigée selon le responsable com : police Glacial Indifference, sans jaune, horaires confirmés par l’équipe (ven. 20h30 · sam. 16h30 & 20h30 · dim. 16h30), lien billetterie dans chaque légende. Calendrier du collègue respecté ; ce qui tombe les jours de représentation est marqué « en plus ».</p></header>
-<nav id="nav"><button data-f="posts" class="on">Calendrier</button><button data-f="carrousels">Carrousels photos</button><button data-f="stories">Stories</button><button data-f="complet">Posts COMPLET</button><button data-f="noel">Stories Noël</button><button data-f="bank">Banque de stories</button>
+<nav id="nav"><button data-f="posts" class="on">Calendrier</button><button data-f="carrousels">Carrousels photos</button><button data-f="stories">Stories</button><button data-f="complet">Posts COMPLET</button><button data-f="post24">Post du 24</button><button data-f="noel">Stories Noël</button><button data-f="bank">Banque de stories</button>
 <a href="propositions.html">Propositions</a><a href="https://www.canva.com/folder/FAHdzZBnDvQ" target="_blank" rel="noopener">Dossier Canva</a><a href="ancien.html">Ancienne version</a></nav>
 <div id="fmtbar" style="display:flex;justify-content:center;gap:0;margin:12px auto 0;max-width:780px;padding:0 12px"><div style="display:flex;border:1px solid #2c3a60;border-radius:22px;overflow:hidden">
 <button class="fmt on" data-m="ig" style="font:700 13px G,sans-serif;padding:9px 18px;border:0;cursor:pointer">Instagram · 4:5</button><button class="fmt" data-m="fb" style="font:700 13px G,sans-serif;padding:9px 18px;border:0;cursor:pointer">Facebook · carré</button></div></div>
@@ -63,6 +63,11 @@ window.loadBank=function(){if(M)return;fetch('v2/bank/meta.json').then(r=>r.json
 const f=document.getElementById('bkf');f.innerHTML=cats.map(c=>`<button data-c="${c}">${c} (${c=='Tout'?m.length:m.filter(x=>x.cat==c).length})</button>`).join('');
 f.onclick=e=>{if(e.target.dataset.c){cur=e.target.dataset.c;draw()}};draw()})};
 })();
+</script>
+<div id="post24" class="hide"><p class="intro">20 propositions de post pour le 24 décembre (veillée de Noël, scène de l'église), format Instagram 4:5. Choisis-en une : image à télécharger et légende à copier (la ligne billetterie est déjà dedans).</p><div class="grid" id="p24g"></div></div>
+<script>
+window.loadP24=function(){const g=document.getElementById('p24g');if(g.dataset.ok)return;g.dataset.ok=1;fetch('v2/post24/meta.json').then(r=>r.json()).then(m=>{g.innerHTML=m.map((x,i)=>`<figure><a href="v2/post24/${x.f}.jpg" target="_blank"><img loading="lazy" src="v2/post24/${x.f}.jpg"></a><figcaption><b>Proposition ${i+1}</b> · <a href="v2/post24/${x.f}.jpg" download="Post_24dec_${i+1}.jpg">Télécharger</a> · <a href="#" data-i="${i}" class="cp">Copier la légende</a><pre style="white-space:pre-wrap;font:inherit;font-size:13px;opacity:.85">${x.cap}</pre></figcaption></figure>`).join('');
+g.onclick=e=>{if(e.target.classList.contains('cp')){e.preventDefault();navigator.clipboard.writeText(m[e.target.dataset.i].cap);e.target.textContent='Copiée ✓'}}})};
 </script>
 <div id="complet" class="hide"><p class="intro">Un post « COMPLET ! » prêt pour chacune des 8 représentations.</p><div class="grid" id="clist"></div></div>
 </main>
@@ -96,5 +101,5 @@ fetch('v2/data.json').then(r=>r.json()).then(async D=>{DATA=D;try{CV=await (awai
   document.getElementById('slist').innerHTML=Object.entries(g).map(([c,a])=>`<h2>${esc(c)} · ${a.length}</h2><div class="grid">`+a.map(s=>`<figure><a href="v2/${s.file}" download><img loading="lazy" src="v2/${s.file}"></a></figure>`).join('')+`</div>`).join('');
 });
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b));
-  ['posts','carrousels','stories','complet','noel','bank'].forEach(id=>document.getElementById(id).classList.toggle('hide',id!=b.dataset.f));if(b.dataset.f=='bank')loadBank();scrollTo(0,0)});
+  ['posts','carrousels','stories','complet','noel','bank','post24'].forEach(id=>document.getElementById(id).classList.toggle('hide',id!=b.dataset.f));if(b.dataset.f=='bank')loadBank();if(b.dataset.f=='post24')loadP24();scrollTo(0,0)});
 </script></body></html>
